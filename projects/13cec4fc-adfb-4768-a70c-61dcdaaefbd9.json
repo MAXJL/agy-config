@@ -1,0 +1,12 @@
+{
+  "id": "13cec4fc-adfb-4768-a70c-61dcdaaefbd9",
+  "name": "obsidian-prism/daemon",
+  "projectResources": {},
+  "permissionGrants": {
+    "permissionGrants": {},
+    "v2Migrated": true
+  },
+  "sidecar": {
+    "sidecarId": "obsidian-prism/daemon"
+  }
+}

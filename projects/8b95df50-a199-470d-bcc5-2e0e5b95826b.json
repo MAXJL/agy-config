@@ -1,0 +1,12 @@
+{
+  "id": "8b95df50-a199-470d-bcc5-2e0e5b95826b",
+  "name": "agy-monitor/panel",
+  "projectResources": {},
+  "permissionGrants": {
+    "permissionGrants": {},
+    "v2Migrated": true
+  },
+  "sidecar": {
+    "sidecarId": "agy-monitor/panel"
+  }
+}

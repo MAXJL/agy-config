@@ -1,0 +1,12 @@
+{
+  "id": "e142f82b-627d-4bff-9b72-552b2d5e463f",
+  "name": "robotics/mujoco_studio",
+  "projectResources": {},
+  "permissionGrants": {
+    "permissionGrants": {},
+    "v2Migrated": true
+  },
+  "sidecar": {
+    "sidecarId": "robotics/mujoco_studio"
+  }
+}

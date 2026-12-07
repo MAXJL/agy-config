@@ -1,0 +1,97 @@
+{
+  "plugins": {
+    "agy-fast": {
+      "enabled": true
+    },
+    "agy-monitor": {
+      "enabled": true
+    },
+    "agy-powertools": {
+      "enabled": true
+    },
+    "egm": {
+      "enabled": true
+    },
+    "gdrive": {
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/gdrive",
+        "marketplace": "antigravity-plugins-official",
+        "version": "0.0.12"
+      }
+    },
+    "gmail": {
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/gmail",
+        "marketplace": "antigravity-plugins-official",
+        "version": "0.0.7"
+      }
+    },
+    "ponytail": {
+      "enabled": true
+    },
+    "robotics": {
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/robotics",
+        "marketplace": "antigravity-plugins-official",
+        "version": "0.1.13"
+      }
+    },
+    "swarm": {
+      "enabled": true
+    }
+  },
+  "sidecars": {
+    "agy-monitor/panel": {
+      "projectId": "8b95df50-a199-470d-bcc5-2e0e5b95826b",
+      "schemaVersion": 1
+    },
+    "agy-powertools/inspector": {
+      "projectId": "19720393-b4da-47b7-91de-b3bf9ca67d40",
+      "resolvedPermissions": {},
+      "schemaVersion": 1
+    },
+    "robotics/mujoco_studio": {
+      "projectId": "e142f82b-627d-4bff-9b72-552b2d5e463f",
+      "schemaVersion": 1
+    },
+    "swarm/swarm_board": {
+      "projectId": "052be9d9-1320-492a-9acb-082995e2c3e4",
+      "resolvedPermissions": {},
+      "schemaVersion": 1
+    }
+  },
+  "userSettings": {
+    "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_EAGER",
+    "contrast": "CONTRAST_LEVEL_DEFAULT",
+    "conversationWidth": "CONVERSATION_WIDTH_DEFAULT",
+    "customKeybindings": {
+      "linux": {
+        "commands": {
+          "conversationView.archiveConversation": {}
+        }
+      }
+    },
+    "enableTerminalSandbox": false,
+    "fontSize": 16,
+    "globalPermissionGrants": {
+      "allow": [
+        "command(python3 -c \"\nimport sqlite3, glob, os\ncid = '6fc04437-9e96-4da7-a6a3-1d72e823a749'\n\n# Check composerHeaders in globalStorage\nconn = sqlite3.connect('file:/home/pc/.config/Cursor/User/globalStorage/state.vscdb?mode=ro', uri=True)\ncur = conn.cursor()\ncur.execute('PRAGMA table_info(composerHeaders)')\nprint('composerHeaders cols:', cur.fetchall())\ncur.execute('SELECT * FROM composerHeaders WHERE composerId = ?', (cid,))\nprint('composerHeaders match:', cur.fetchall())\n\n# Check conversation-search.db\nconn2 = sqlite3.connect('file:/home/pc/.config/Cursor/User/globalStorage/conversation-search.db?mode=ro', uri=True)\ncur2 = conn2.cursor()\ncur2.execute(\\\"SELECT name FROM sqlite_master WHERE type='table'\\\")\nprint('conv-search tables:', cur2.fetchall())\n\n# Check workspaceStorage\nfor db in glob.glob('/home/pc/.config/Cursor/User/workspaceStorage/*/state.vscdb'):\n    try:\n        c = sqlite3.connect(f'file:{db}?mode=ro', uri=True)\n        cc = c.cursor()\n        cc.execute(\\\"SELECT key FROM ItemTable WHERE value LIKE ?\\\", (f'%{cid}%',))\n        rows = cc.fetchall()\n        if rows:\n            print('FOUND in', db, rows)\n        c.close()\n    except Exception as e:\n        pass\n\")",
+        "command(python3 -c '\nimport sqlite3, json\n\ndb_path = \"/home/pc/.config/Cursor/User/workspaceStorage/da33cdfcf37c1b000e92ef54141ed817/state.vscdb\"\nconn = sqlite3.connect(db_path)\ncur = conn.cursor()\n\ncur.execute(\"SELECT key, length(value) FROM ItemTable\")\nfor row in cur.fetchall():\n    print(row[0], row[1])\n\nprint(\"--- Checking composer.composerData ---\")\ncur.execute(\"SELECT value FROM ItemTable WHERE key = \\\"composer.composerData\\\"\")\nr = cur.fetchone()\nif r:\n    data = json.loads(r[0])\n    print(\"keys in composerData:\", list(data.keys()))\n    for k, v in data.items():\n        if isinstance(v, list):\n            print(f\"  {k}: list of len {len(v)}\")\n        elif isinstance(v, dict):\n            print(f\"  {k}: dict with keys {list(v.keys())[:10]}\")\n        else:\n            print(f\"  {k}: {type(v)}\")\n\nconn.close()\n')",
+        "command(python3 -c '\nimport sqlite3\n\nfor p in [\"/home/pc/.config/Cursor/User/globalStorage/state.vscdb\", \"/home/pc/.config/Cursor/User/workspaceStorage/da33cdfcf37c1b000e92ef54141ed817/state.vscdb\"]:\n    conn = sqlite3.connect(p)\n    cur = conn.cursor()\n    cur.execute(\"SELECT name FROM sqlite_master WHERE type=\\\"table\\\"\")\n    print(p, cur.fetchall())\n    conn.close()\n')",
+        "command(python3 -c '\nimport sqlite3, json\n\nconn = sqlite3.connect(\"/home/pc/.config/Cursor/User/globalStorage/state.vscdb\")\ncur = conn.cursor()\n\n# Find bubble following turn 11 (bubble e28124b4-eaa3-4288-ba4b-93775f0109a2)\ncur.execute(\"SELECT value FROM cursorDiskKV WHERE key = ?\", (\"composerData:8e26ff66-8c49-48c9-82ef-e0bba346f70f\",))\nrow = cur.fetchone()\ndata = json.loads(row[0])\nfull_conv = data.get(\"fullConversationHeadersOnly\", [])\n\nfound_t11 = False\nfor i, h in enumerate(full_conv):\n    if h.get(\"bubbleId\") == \"e28124b4-eaa3-4288-ba4b-93775f0109a2\":\n        found_t11 = True\n        continue\n    if found_t11 and h.get(\"type\") == 2 and h.get(\"grouping\", {}).get(\"hasText\"):\n        bid = h.get(\"bubbleId\")\n        cur.execute(\"SELECT value FROM cursorDiskKV WHERE key = ?\", (f\"bubbleId:8e26ff66-8c49-48c9-82ef-e0bba346f70f:{bid}\",))\n        brow = cur.fetchone()\n        if brow:\n            print(\"=== Response to Turn 11 ===\")\n            print(json.loads(brow[0]).get(\"text\", \"\")[:3000])\n        break\n\n# Also read the full 日报_2026-11-20.md from ofsContent\ncur.execute(\"SELECT value FROM cursorDiskKV WHERE key LIKE ?\", (\"%日报_2026-11-20.md\",))\nr = cur.fetchone()\nif r:\n    print(\"=== Full 日报_2026-11-20.md ===\")\n    v = json.loads(r[0])\n    print(v.get(\"fileContent\", \"\"))\n\nconn.close()\n')",
+        "command(python3 -c '\nimport sqlite3, json\n\nconn = sqlite3.connect(\"/home/pc/.config/Cursor/User/globalStorage/state.vscdb\")\ncur = conn.cursor()\n\ncur.execute(\"SELECT value FROM cursorDiskKV WHERE key LIKE ?\", (\"%日报_2026-11-20.md\",))\nr = cur.fetchone()\nif r:\n    v = json.loads(r[0])\n    print(v.get(\"fileContent\", \"\"))\n\nconn.close()\n')"
+      ]
+    },
+    "nonWorkspaceFileAccessPolicy": "AGENT_SETTING_POLICY_ALLOW",
+    "orchestratorExecutorModel": "MODEL_PLACEHOLDER_M526",
+    "orchestratorModel": "MODEL_PLACEHOLDER_M532",
+    "permissionGrantsV2Migrated": true,
+    "permissionPreset": "AGENT_PERMISSION_PRESET_TURBO",
+    "remoteControlEnabled": true,
+    "remoteControlHostname": "pc-hollow-halo",
+    "sandboxEnabledAtV2Migration": false,
+    "screenReaderMode": true,
+    "themeMode": "THEME_MODE_DARK",
+    "verboseConversationSteps": true
+  }
+}

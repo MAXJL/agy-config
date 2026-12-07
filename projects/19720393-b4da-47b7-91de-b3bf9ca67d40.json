@@ -1,0 +1,12 @@
+{
+  "id": "19720393-b4da-47b7-91de-b3bf9ca67d40",
+  "name": "agy-powertools/inspector",
+  "projectResources": {},
+  "permissionGrants": {
+    "permissionGrants": {},
+    "v2Migrated": true
+  },
+  "sidecar": {
+    "sidecarId": "agy-powertools/inspector"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "f8413a6b-0b11-4bb6-825a-d0f05cdbbdf2",
+  "name": "WS",
+  "projectResources": {
+    "resources": [
+      {
+        "folderUri": "file:///home/pc/WS"
+      }
+    ]
+  },
+  "permissionGrants": {
+    "v2Migrated": true
+  },
+  "settings": {},
+  "isWorkspaceOnly": false
+}
